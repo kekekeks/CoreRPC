@@ -153,6 +153,8 @@ string generatedCode = AspNetCoreRpcTypescriptGenerator.GenerateCode(types, conf
 });
 ```
 
+Nullable reference type annotations are respected: `string?` is emitted as `string | null`. Set `config.UseNullableReferenceTypes = false` to ignore them.
+
 ## Usage Examples
 
 See [tests](https://github.com/kekekeks/CoreRPC/tree/master/Tests) for more examples.

@@ -20,6 +20,12 @@ namespace CoreRPC.Typescript
         public Func<Type, Type> CustomTypeMapping { get; set; } = null;
         public CustomTsTypeMapping CustomTsTypeMapping { get; set; } = null;
         public List<Type> AdditionalTypes { get; set; } = new();
+
+        /// <summary>
+        /// Emit "| null" for reference types annotated as nullable in C#.
+        /// Code compiled without nullable reference types enabled is not affected.
+        /// </summary>
+        public bool UseNullableReferenceTypes { get; set; } = true;
     }
 
     public delegate string CustomTsTypeMapping(Type type, Func<Type, string> subTypeMapper);

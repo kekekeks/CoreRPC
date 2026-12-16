@@ -62,17 +62,11 @@ namespace CoreRPC.Typescript
                         var names = new List<string>();
                         foreach (var p in m.GetParameters())
                         {
-                            code.AppendMethodParameter(p.Name, ctx.MapType(p.ParameterType));
+                            code.AppendMethodParameter(p.Name, ctx.MapParameterType(p));
                             names.Add(p.Name);
                         }
 
-                        var returnType = m.ReturnType;
-                        if (returnType == typeof(Task))
-                            returnType = typeof(void);
-                        else if (returnType.IsConstructedGenericType &&
-                                 returnType.GetGenericTypeDefinition() == typeof(Task<>))
-                            returnType = returnType.GetGenericArguments()[0];
-                        var returnTypeName = ctx.MapType(returnType);
+                        var returnTypeName = ctx.MapReturnType(m);
                         code.AppendMethodReturnValue("Promise<" + returnTypeName + ">");
                         if (iface)
                             code.AppendSemicolon();
